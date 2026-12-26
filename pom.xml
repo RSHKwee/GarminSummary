@@ -22,6 +22,12 @@
 	  <artifactId>library</artifactId>
 	  <version>${revision}</version>
 	</dependency>
+	<dependency>
+      <groupId>kwee</groupId>
+      <artifactId>testutils</artifactId>
+      <version>${revision}</version>
+      <scope>test</scope>
+    </dependency>
     <dependency>
 	  <groupId>io.jenetics</groupId>
 	  <artifactId>jpx</artifactId>

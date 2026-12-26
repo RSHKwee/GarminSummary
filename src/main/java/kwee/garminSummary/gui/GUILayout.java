@@ -65,7 +65,8 @@ public class GUILayout extends JPanel implements ItemListener {
   private ApplicationMessages bundle = ApplicationMessages.getInstance();
 
   // Loglevels: OFF SEVERE WARNING INFO CONFIG FINE FINER FINEST ALL
-  static final String[] c_levels = { "OFF", "SEVERE", "WARNING", "INFO", "CONFIG", "FINE", "FINER", "FINEST", "ALL" };
+  static final String[] c_levels = { "OFF", "SEVERE", "WARNING", "INFO",
+      "CONFIG", "FINE", "FINER", "FINEST", "ALL" };
   static final String[] c_LogToDisk = { "Yes", "No" };
 
   // Replace "path/to/help/file" with the actual path to your help file
@@ -147,7 +148,8 @@ public class GUILayout extends JPanel implements ItemListener {
       public void actionPerformed(ActionEvent e) {
         JFrame frame = new JFrame(bundle.getMessage("Loglevel"));
         String level = "";
-        level = (String) JOptionPane.showInputDialog(frame, bundle.getMessage("Loglevel") + "?", "INFO",
+        level = (String) JOptionPane.showInputDialog(frame,
+            bundle.getMessage("Loglevel") + "?", "INFO",
             JOptionPane.QUESTION_MESSAGE, null, c_levels, m_Level.toString());
         if (level != null) {
           m_Level = Level.parse(level.toUpperCase());
@@ -167,7 +169,8 @@ public class GUILayout extends JPanel implements ItemListener {
     // Get all the available look and feel that we are going to use for
     // creating the JMenuItem and assign the action listener to handle
     // the selection of menu item to change the look and feel.
-    UIManager.LookAndFeelInfo[] lookAndFeels = UIManager.getInstalledLookAndFeels();
+    UIManager.LookAndFeelInfo[] lookAndFeels = UIManager
+        .getInstalledLookAndFeels();
     for (UIManager.LookAndFeelInfo lookAndFeelInfo : lookAndFeels) {
       JMenuItem item = new JMenuItem(lookAndFeelInfo.getName());
       item.setName(lookAndFeelInfo.getName());
@@ -200,7 +203,8 @@ public class GUILayout extends JPanel implements ItemListener {
           i++;
         });
 
-        language = (String) JOptionPane.showInputDialog(frame, bundle.getMessage("Language") + "?", "nl",
+        language = (String) JOptionPane.showInputDialog(frame,
+            bundle.getMessage("Language") + "?", "nl",
             JOptionPane.QUESTION_MESSAGE, null, la_languages, m_Language);
         if (language != null) {
           m_Language = language;
@@ -214,7 +218,8 @@ public class GUILayout extends JPanel implements ItemListener {
     mnSettings.add(mntmLanguages);
 
     // Option Logging to Disk
-    JCheckBoxMenuItem mntmLogToDisk = new JCheckBoxMenuItem(bundle.getMessage("CreateLogfiles"));
+    JCheckBoxMenuItem mntmLogToDisk = new JCheckBoxMenuItem(
+        bundle.getMessage("CreateLogfiles"));
     mntmLogToDisk.setName("CreateLogfiles");
     mntmLogToDisk.addActionListener(new ActionListener() {
       @Override
@@ -227,7 +232,8 @@ public class GUILayout extends JPanel implements ItemListener {
           int option = fileChooser.showOpenDialog(GUILayout.this);
           if (option == JFileChooser.APPROVE_OPTION) {
             File file = fileChooser.getSelectedFile();
-            LOGGER.log(Level.INFO, bundle.getMessage("LogFolder", file.getAbsolutePath()));
+            LOGGER.log(Level.INFO,
+                bundle.getMessage("LogFolder", file.getAbsolutePath()));
             m_LogDir = file.getAbsolutePath() + "/";
             m_param.set_LogDir(m_LogDir);
             m_param.set_toDisk(true);
@@ -240,7 +246,8 @@ public class GUILayout extends JPanel implements ItemListener {
         try {
           MyLogger.setup(m_Level, m_LogDir, m_toDisk);
         } catch (IOException es) {
-          LOGGER.log(Level.SEVERE, Class.class.getName() + ": " + es.toString());
+          LOGGER.log(Level.SEVERE,
+              Class.class.getName() + ": " + es.toString());
           es.printStackTrace();
         }
       }
@@ -253,7 +260,8 @@ public class GUILayout extends JPanel implements ItemListener {
     mntmPreferences.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent e) {
-        ShowPreferences showpref = new ShowPreferences(UserSetting.NodePrefName);
+        ShowPreferences showpref = new ShowPreferences(
+            UserSetting.NodePrefName);
         showpref.showAllPreferences();
       }
     });
@@ -280,7 +288,8 @@ public class GUILayout extends JPanel implements ItemListener {
             LOGGER.log(Level.INFO, e1.getMessage());
           }
         } else {
-          LOGGER.log(Level.INFO, bundle.getMessage("HelpFileNotFound", helpFile.getAbsolutePath()));
+          LOGGER.log(Level.INFO, bundle.getMessage("HelpFileNotFound",
+              helpFile.getAbsolutePath()));
         }
 
       }
@@ -293,7 +302,8 @@ public class GUILayout extends JPanel implements ItemListener {
     mntmAbout.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent e) {
-        AboutWindow l_window = new AboutWindow(c_reponame, Main.m_creationtime, c_CopyrightYear);
+        AboutWindow l_window = new AboutWindow(c_reponame, Main.m_creationtime,
+            c_CopyrightYear);
         l_window.setVisible(true);
       }
     });
@@ -330,21 +340,29 @@ public class GUILayout extends JPanel implements ItemListener {
       }
     }
 
+    LOGGER.fine("output == null? " + (output == null) + " language="
+        + Main.m_param.get_Language() + " toDisk=" + Main.m_param.is_toDisk());
+    if (output == null) {
+      output = new JTextArea(); // of de juiste initialisatie
+    }
+
     output.setEditable(false);
     output.setTabSize(4);
-    JScrollPane outputPane = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
+    JScrollPane outputPane = new JScrollPane(output,
+        ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
         ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
     bottomHalf.add(outputPane);
 
     JPanel panel = new JPanel();
     outputPane.setColumnHeaderView(panel);
-    panel.setLayout(new MigLayout("", "[129px][65px,grow][111px,grow][105px]", "[23px][][][][][][][][][][]"));
+    panel.setLayout(new MigLayout("", "[129px][65px,grow][111px,grow][105px]",
+        "[23px][][][][][][][][][][]"));
     panel.setFont(customFont);
     outputPane.setColumnHeaderView(panel);
     outputPane.setSize(300, 500);
 
-    panel.setLayout(
-        new MigLayout("", "[46px,grow][][grow][205px,grow]", "[23px][23px][23px][23px][23px][23px][][][][]"));
+    panel.setLayout(new MigLayout("", "[46px,grow][][grow][205px,grow]",
+        "[23px][23px][23px][23px][23px][23px][][][][]"));
     panel.setFont(customFont);
     panel.setMinimumSize(new Dimension(350, 300));
     panel.setPreferredSize(new Dimension(350, 290));
@@ -370,7 +388,8 @@ public class GUILayout extends JPanel implements ItemListener {
         if (m_InputFolder != null) {
           fileChooser.setSelectedFile(m_InputFolder);
         }
-        FileFilter filter = new FileNameExtensionFilter(bundle.getMessage("GPXFile"), "gpx");
+        FileFilter filter = new FileNameExtensionFilter(
+            bundle.getMessage("GPXFile"), "gpx");
         fileChooser.setFileFilter(filter);
         if (m_GpxFiles != null) {
           if (m_GpxFiles.length >= 1) {
@@ -391,7 +410,8 @@ public class GUILayout extends JPanel implements ItemListener {
                 l_gpxfiles = l_gpxfiles + " " + m_GpxFiles[i].getName();
               } else {
                 if (!l_overflow) {
-                  l_gpxfiles = l_gpxfiles + " ... " + m_GpxFiles[m_GpxFiles.length - 1].getName();
+                  l_gpxfiles = l_gpxfiles + " ... "
+                      + m_GpxFiles[m_GpxFiles.length - 1].getName();
                   l_overflow = true;
                 }
               }
@@ -429,7 +449,8 @@ public class GUILayout extends JPanel implements ItemListener {
         int option = fileChooser.showOpenDialog(GUILayout.this);
         if (option == JFileChooser.APPROVE_OPTION) {
           File file = fileChooser.getSelectedFile();
-          LOGGER.log(Level.INFO, bundle.getMessage("OutputFolderSelected", file.getAbsolutePath()));
+          LOGGER.log(Level.INFO, bundle.getMessage("OutputFolderSelected",
+              file.getAbsolutePath()));
           lblOutputFolder.setText(file.getAbsolutePath());
           m_OutputFolder = new File(file.getAbsolutePath());
           m_param.set_OutputFolder(m_OutputFolder);
@@ -458,7 +479,8 @@ public class GUILayout extends JPanel implements ItemListener {
         boolean selected = chkbAddToFile.isSelected();
         m_Append = selected;
         m_param.set_Append(selected);
-        LOGGER.log(Level.CONFIG, bundle.getMessage("AppendToFile", Boolean.toString(selected)));
+        LOGGER.log(Level.CONFIG,
+            bundle.getMessage("AppendToFile", Boolean.toString(selected)));
       }
     });
     panel.add(chkbAddToFile, "cell 1 3");
@@ -469,8 +491,9 @@ public class GUILayout extends JPanel implements ItemListener {
       @Override
       public void actionPerformed(ActionEvent e) {
         m_param.save();
-        ActionPerformedSummarize act = new ActionPerformedSummarize(m_GpxFiles, m_OutputFolder,
-            txtOutputFilename.getText(), m_Append, m_ProgressBarFiles, lblFileProgressLabel, m_ProgressBarTracks,
+        ActionPerformedSummarize act = new ActionPerformedSummarize(m_GpxFiles,
+            m_OutputFolder, txtOutputFilename.getText(), m_Append,
+            m_ProgressBarFiles, lblFileProgressLabel, m_ProgressBarTracks,
             lblProgressLabel, m_ProgressBarSegments);
         act.execute();
       }

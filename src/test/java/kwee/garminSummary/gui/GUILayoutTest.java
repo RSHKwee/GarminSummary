@@ -66,7 +66,11 @@ public class GUILayoutTest {
     Main.m_param.set_Language("nl");
     Main.m_param.save();
 
-    // Launch your application or obtain a reference to an existing Swing frame and
+    LOGGER.info("GPX resource = " + ll_file.getAbsolutePath() + " exists="
+        + ll_file.exists() + " parent=" + ll_file.getParent());
+
+    // Launch your application or obtain a reference to an existing Swing frame
+    // and
     // wait asecond.
     ApplicationLauncher.application(kwee.garminSummary.main.Main.class).start();
     try {
@@ -82,6 +86,8 @@ public class GUILayoutTest {
     // Get the robot associated with the FrameFixture
     Robot robot = BasicRobot.robotWithCurrentAwtHierarchy();
     frame = new FrameFixture(robot, l_frame);
+
+    TestLogger.setup(Level.INFO);
   }
 
   @AfterEach
@@ -95,7 +101,8 @@ public class GUILayoutTest {
 
   @Test
   public void testGUILayout() {
-    File l_File = FileUtils.GetResourceFile(m_guiLayout + m_DirExpSuffix + "/" + c_ExpGuiLayoutFileCurrent);
+    File l_File = FileUtils.GetResourceFile(
+        m_guiLayout + m_DirExpSuffix + "/" + c_ExpGuiLayoutFileCurrent);
     String l_ExpFile = l_File.getAbsolutePath();
 
     frame.button("GPX File(s)").click();
@@ -103,12 +110,14 @@ public class GUILayoutTest {
 
     JFileChooserFixture fileChooser = frame.fileChooser();
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
-    fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file name
+    fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file
+                                                      // name
     fileChooser.approve();
 
     frame.button("OutputFolder").click();
     fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_guiLayout + "/"));
+    fileChooser
+        .setCurrentDirectory(new File(m_OutputDir + "/" + m_guiLayout + "/"));
     fileChooser.approve();
 
     frame.button("Summarise").click();
@@ -139,7 +148,8 @@ public class GUILayoutTest {
 
   @Test
   public void testGUILayoutFile() {
-    File l_File = FileUtils.GetResourceFile(m_guiLayoutFile + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
+    File l_File = FileUtils.GetResourceFile(
+        m_guiLayoutFile + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
     String l_ExpFile = l_File.getAbsolutePath();
 
     frame.button("GPX File(s)").click();
@@ -147,12 +157,14 @@ public class GUILayoutTest {
 
     JFileChooserFixture fileChooser = frame.fileChooser();
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
-    fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file name
+    fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file
+                                                      // name
     fileChooser.approve();
 
     frame.button("OutputFolder").click();
     fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_guiLayoutFile + "/"));
+    fileChooser.setCurrentDirectory(
+        new File(m_OutputDir + "/" + m_guiLayoutFile + "/"));
     fileChooser.approve();
 
     JTextComponentFixture outputfile = frame.textBox("Output filename");
@@ -186,7 +198,8 @@ public class GUILayoutTest {
 
   @Test
   public void testGUILayoutFiles() {
-    File l_File = FileUtils.GetResourceFile(m_GuiLayoutFiles + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
+    File l_File = FileUtils.GetResourceFile(
+        m_GuiLayoutFiles + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
     String l_ExpFile = l_File.getAbsolutePath();
 
     frame.button("GPX File(s)").click();
@@ -203,7 +216,8 @@ public class GUILayoutTest {
 
     frame.button("OutputFolder").click();
     fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_GuiLayoutFiles + "/"));
+    fileChooser.setCurrentDirectory(
+        new File(m_OutputDir + "/" + m_GuiLayoutFiles + "/"));
     fileChooser.approve();
 
     JTextComponentFixture outputfile = frame.textBox("Output filename");
@@ -237,7 +251,8 @@ public class GUILayoutTest {
 
   @Test
   public void testGUILayoutFileByFile() {
-    File l_File = FileUtils.GetResourceFile(m_GuiLayoutFileByFile + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
+    File l_File = FileUtils.GetResourceFile(
+        m_GuiLayoutFileByFile + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
     String l_ExpFile = l_File.getAbsolutePath();
 
     FileUtils.checkCreateDirectory(m_OutputDir + "/" + m_GuiLayoutFileByFile);
@@ -246,12 +261,14 @@ public class GUILayoutTest {
     frame.button("GPX File(s)").click();
     JFileChooserFixture fileChooser = frame.fileChooser();
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
-    fileChooser.fileNameTextBox().setText(c_GPXFile2); // Set the desired file name
+    fileChooser.fileNameTextBox().setText(c_GPXFile2); // Set the desired file
+                                                       // name
     fileChooser.approve();
 
     frame.button("OutputFolder").click();
     fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_GuiLayoutFileByFile + "/"));
+    fileChooser.setCurrentDirectory(
+        new File(m_OutputDir + "/" + m_GuiLayoutFileByFile + "/"));
     fileChooser.approve();
 
     JTextComponentFixture outputfile = frame.textBox("Output filename");
@@ -269,7 +286,8 @@ public class GUILayoutTest {
       frame.button("GPX File(s)").click();
       fileChooser = frame.fileChooser();
       fileChooser.setCurrentDirectory(new File(m_OutputDir));
-      fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file name
+      fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file
+                                                        // name
       fileChooser.approve();
     }
 
@@ -308,21 +326,24 @@ public class GUILayoutTest {
 
   @Test
   public void testGUILayoutFileByFileReverse() {
-    File l_File = FileUtils
-        .GetResourceFile(m_GuiLayoutFileByFileReverse + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
+    File l_File = FileUtils.GetResourceFile(m_GuiLayoutFileByFileReverse
+        + m_DirExpSuffix + "/" + c_ExpGuiLayoutFile362);
     String l_ExpFile = l_File.getAbsolutePath();
 
-    FileUtils.checkCreateDirectory(m_OutputDir + "/" + m_GuiLayoutFileByFileReverse);
+    FileUtils
+        .checkCreateDirectory(m_OutputDir + "/" + m_GuiLayoutFileByFileReverse);
 
     frame.button("GPX File(s)").click();
     JFileChooserFixture fileChooser = frame.fileChooser();
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
-    fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file name
+    fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file
+                                                      // name
     fileChooser.approve();
 
     frame.button("OutputFolder").click();
     fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_GuiLayoutFileByFileReverse + "/"));
+    fileChooser.setCurrentDirectory(
+        new File(m_OutputDir + "/" + m_GuiLayoutFileByFileReverse + "/"));
     fileChooser.approve();
 
     JTextComponentFixture outputfile = frame.textBox("Output filename");
@@ -340,7 +361,8 @@ public class GUILayoutTest {
       frame.button("GPX File(s)").click();
       fileChooser = frame.fileChooser();
       fileChooser.setCurrentDirectory(new File(m_OutputDir));
-      fileChooser.fileNameTextBox().setText(c_GPXFile2); // Set the desired file name
+      fileChooser.fileNameTextBox().setText(c_GPXFile2); // Set the desired file
+                                                         // name
       fileChooser.approve();
     }
 
