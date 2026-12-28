@@ -1,8 +1,8 @@
 package kwee.garminSummary.gui;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,6 +14,7 @@ import java.util.logging.Logger;
 import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 
+// static org.junit.jupiter.api.Assertions.fail;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -64,13 +65,15 @@ public class SummaryTest {
 
   @Test
   public void testSummaryFileJProgressBarJLabelJProgressBar() {
-    Summary v_sum = new Summary(m_GPXFile, m_pbarTracks, m_Progresslabel, m_pbarSegments);
+    Summary v_sum = new Summary(m_GPXFile, m_pbarTracks, m_Progresslabel,
+        m_pbarSegments);
     assertNotNull(v_sum);
   }
 
   @Test
   public void testTripsSummaryFile() {
-    Summary l_Summary = new Summary(m_GPXFile, m_pbarTracks, m_Progresslabel, m_pbarSegments);
+    Summary l_Summary = new Summary(m_GPXFile, m_pbarTracks, m_Progresslabel,
+        m_pbarSegments);
     m_Regels = l_Summary.TripsSummary();
     assertEquals(m_Regels.size(), 8);
   }
@@ -84,10 +87,12 @@ public class SummaryTest {
 
   @Test
   public void testTripsSummary() {
-    Summary l_Summary = new Summary(m_GPXFile, m_pbarTracks, m_Progresslabel, m_pbarSegments);
+    Summary l_Summary = new Summary(m_GPXFile, m_pbarTracks, m_Progresslabel,
+        m_pbarSegments);
     FileUtils.checkCreateDirectory(m_Directory + "/" + m_DirGen);
 
-    TxtBestand tbest = new TxtBestand(m_Directory + "/" + m_DirGen + "/" + c_GenFile, l_Summary.Header());
+    TxtBestand tbest = new TxtBestand(
+        m_Directory + "/" + m_DirGen + "/" + c_GenFile, l_Summary.Header());
     m_Regels = l_Summary.TripsSummary();
     tbest.DumpBestand(m_Regels, false);
 

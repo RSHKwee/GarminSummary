@@ -1,6 +1,6 @@
 package kwee.garminSummary.gui;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
@@ -9,15 +9,10 @@ import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import javax.swing.JFrame;
-
-import org.assertj.swing.core.BasicRobot;
-import org.assertj.swing.core.Robot;
 import org.assertj.swing.fixture.FrameFixture;
 import org.assertj.swing.fixture.JCheckBoxFixture;
 import org.assertj.swing.fixture.JFileChooserFixture;
 import org.assertj.swing.fixture.JTextComponentFixture;
-import org.assertj.swing.launcher.ApplicationLauncher;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,6 +23,7 @@ import kwee.library.CsvFileComparator;
 import kwee.library.FileUtils;
 import kwee.logger.MyLogger;
 import kwee.logger.TestLogger;
+import kwee.testutils.swing.setup_GUI;
 
 public class GUILayoutTest {
   private static final Logger LOGGER = MyLogger.getLogger();
@@ -36,6 +32,7 @@ public class GUILayoutTest {
 
   private UserSetting m_OrgParam = new UserSetting();
   private String m_OutputDir;
+//  private AssertFiles m_assertFiles;
 
   private String c_GPXFile2 = "361.gpx";
   private String c_GPXFile = "362.gpx";
@@ -65,37 +62,22 @@ public class GUILayoutTest {
     Main.m_param.set_toDisk(false);
     Main.m_param.set_Language("nl");
     Main.m_param.save();
+//    m_assertFiles = new AssertFiles(m_OutputDir, m_DirExpSuffix);
 
     LOGGER.info("GPX resource = " + ll_file.getAbsolutePath() + " exists="
         + ll_file.exists() + " parent=" + ll_file.getParent());
 
-    // Launch your application or obtain a reference to an existing Swing frame
-    // and
-    // wait asecond.
-    ApplicationLauncher.application(kwee.garminSummary.main.Main.class).start();
-    try {
-      TimeUnit.SECONDS.sleep(1);
-    } catch (InterruptedException e) {
-      LOGGER.log(Level.INFO, e.getMessage());
-    }
-
-    // Create a FrameFixture instance
-    JFrame l_frame = Main.createAndShowGUI();
-    l_frame.setName("DEFAULT");
-
-    // Get the robot associated with the FrameFixture
-    Robot robot = BasicRobot.robotWithCurrentAwtHierarchy();
-    frame = new FrameFixture(robot, l_frame);
-
+    frame = setup_GUI.InitGUI(kwee.garminSummary.main.Main.class);
     TestLogger.setup(Level.INFO);
   }
 
   @AfterEach
   public void tearDown() throws Exception {
-    this.frame.cleanUp();
-
     Main.m_param = m_OrgParam.copy();
     Main.m_param.save();
+    if (this.frame != null) {
+      this.frame.cleanUp();
+    }
     TestLogger.close();
   }
 
