@@ -1,5 +1,6 @@
 package kwee.garminSummary.gui;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
@@ -9,6 +10,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.assertj.swing.finder.JFileChooserFinder;
 import org.assertj.swing.fixture.FrameFixture;
 import org.assertj.swing.fixture.JCheckBoxFixture;
 import org.assertj.swing.fixture.JFileChooserFixture;
@@ -90,7 +92,8 @@ public class GUILayoutTest {
     frame.button("GPX File(s)").click();
     FileUtils.checkCreateDirectory(m_OutputDir + "/" + m_guiLayout);
 
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
     fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file
                                                       // name
@@ -137,7 +140,8 @@ public class GUILayoutTest {
     frame.button("GPX File(s)").click();
     FileUtils.checkCreateDirectory(m_OutputDir + "/" + m_guiLayoutFile);
 
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
     fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file
                                                       // name
@@ -187,7 +191,8 @@ public class GUILayoutTest {
     frame.button("GPX File(s)").click();
     FileUtils.checkCreateDirectory(m_OutputDir + "/" + m_GuiLayoutFiles);
 
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
 
     // Select multiple files
@@ -241,7 +246,8 @@ public class GUILayoutTest {
     FileUtils.checkCreateDirectory(m_OutputDir + "/" + m_GuiLayoutFileByFile);
 
     frame.button("GPX File(s)").click();
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
     fileChooser.fileNameTextBox().setText(c_GPXFile2); // Set the desired file
                                                        // name
@@ -316,7 +322,8 @@ public class GUILayoutTest {
         .checkCreateDirectory(m_OutputDir + "/" + m_GuiLayoutFileByFileReverse);
 
     frame.button("GPX File(s)").click();
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
     fileChooser.fileNameTextBox().setText(c_GPXFile); // Set the desired file
                                                       // name
